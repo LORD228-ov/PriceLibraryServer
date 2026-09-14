@@ -1,0 +1,21 @@
+{
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Main",
+            "request": "launch",
+            "mainClass": "com.ggvol.PriceLibrary.Main",
+            "projectName": "PriceLibrary"
+        },
+        {
+            "type": "java",
+            "name": "Spring Boot-PriceLibraryApplication<PriceLibrary>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "com.ggvol.PriceLibrary.PriceLibraryApplication",
+            "projectName": "PriceLibrary",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        }
+    ]
+}

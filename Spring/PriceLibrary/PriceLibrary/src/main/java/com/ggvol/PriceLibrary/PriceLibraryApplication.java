@@ -7,8 +7,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 public class PriceLibraryApplication {
 
 	public static void main(String[] args) {
-		// SpringApplication.run(PriceLibraryApplication.class, args);
-		// System.out.println("Hello World");
+		 SpringApplication.run(PriceLibraryApplication.class, args);
 	}
 
 }
