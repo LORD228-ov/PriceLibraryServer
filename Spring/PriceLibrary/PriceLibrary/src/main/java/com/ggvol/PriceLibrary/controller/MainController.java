@@ -2,12 +2,9 @@ package com.ggvol.PriceLibrary.controller;
 
 import com.ggvol.PriceLibrary.Item;
 import com.ggvol.PriceLibrary.ItemRepository;
+import lombok.SneakyThrows;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.json.JsonParseException;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.exc.JsonNodeException;
 
@@ -20,11 +17,6 @@ public class MainController {
     @Autowired
     private ItemRepository itemRepository;
 
-    @GetMapping("/api/listener")
-    public String MainListener() {
-        return "Hello World";
-    }
-
     @GetMapping("/api/price")
     public String GetItem() {
         Item item = new Item("sword", 125);
@@ -36,21 +28,32 @@ public class MainController {
         }
         return jsonData;
     }
-    @GetMapping("/api/post")
+    @PostMapping("/api")
     public Item SetItem() {
         Item item = new Item("sword", 125);
         return  itemRepository.save(item);
     }
-    @PostMapping("/api/findI")
-    public String ReturnSpecialItem(@RequestParam long id) {
-        Item item = new Item(id,"Iron bow", 215);
-        String jsonData = null;
-        try {
-            jsonData = objectMapper.writeValueAsString(item);
-        } catch (JsonNodeException e) {
-            System.out.println("Error with specified item on return");
-        }
-        return jsonData;
+
+    @PatchMapping("/api")
+    public Item ChangeItem(@RequestBody Item item) {
+        if (itemRepository.existsById(item.getId())) {
+            return itemRepository.save(item);
+        } else return null;
+    }
+
+    @DeleteMapping("/api")
+    public void DeleteItem(@RequestParam long id) {
+        itemRepository.deleteById(id);
+    }
+
+    @GetMapping("/api/find")
+    public Item ReturnSpecialItem(@RequestParam long id) {
+        return itemRepository.findById(id).orElseThrow();
+    }
+    @SneakyThrows
+    @GetMapping("api/all")
+    public List<Item> GetAll() {
+         return itemRepository.findAll();
     }
 
 }
