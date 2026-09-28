@@ -1,4 +1,4 @@
-package com.ggvol.PriceLibrary;
+package com.ggvol.PriceLibrary.Object;
 
 import jakarta.persistence.*;
 import lombok.*;
@@ -8,6 +8,7 @@ import lombok.*;
 @AllArgsConstructor
 @NoArgsConstructor
 @Entity
+@Builder
 @Table(name = "Items")
 public class Item {
     @Id

@@ -1,4 +1,4 @@
-package com.ggvol.PriceLibrary;
+package com.ggvol.PriceLibrary.Object;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 

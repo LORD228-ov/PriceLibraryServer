@@ -1,8 +1,11 @@
 package com.ggvol.PriceLibrary.controller;
 
-import com.ggvol.PriceLibrary.Item;
-import com.ggvol.PriceLibrary.ItemRepository;
+import com.ggvol.PriceLibrary.Object.Item;
+import com.ggvol.PriceLibrary.Object.ItemDTO;
+import com.ggvol.PriceLibrary.Object.ItemRepository;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.SneakyThrows;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import tools.jackson.databind.ObjectMapper;
@@ -10,6 +13,8 @@ import tools.jackson.databind.exc.JsonNodeException;
 
 import java.util.*;
 
+@Tag(name = "System_methods", description = "CURD functions")
+@Slf4j
 @RestController
 public class MainController {
     @Autowired
@@ -29,9 +34,10 @@ public class MainController {
         return jsonData;
     }
     @PostMapping("/api")
-    public Item SetItem() {
-        Item item = new Item("sword", 125);
-        return  itemRepository.save(item);
+    public Item SetItem(@RequestBody ItemDTO itemDTO) {
+        return  itemRepository.save(Item.builder()
+                .description(itemDTO.getDescription())
+                .price(itemDTO.getPrice()).build());
     }
 
     @PatchMapping("/api")
