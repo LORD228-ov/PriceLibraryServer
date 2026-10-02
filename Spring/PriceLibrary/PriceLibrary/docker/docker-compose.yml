@@ -1,14 +1,14 @@
 version: '3.1'
 services:
   app:
-    image: '0da870fba3d8'
-    container_name: price-library
+    image: pricelibrary
+    container_name: price-library-compose-net
     ports:
       - '8080:8080'
     environment:
       - DB_USER=root
-      - DB_PASSWORD=
-      - DB_URL=jdbc:mysql://db:3306/mysql
+      - DB_PASSWORD=root
+      - DB_URL=jdbc:mysql://db:3306/pricelibrary
     depends_on:
       - db
   db:
@@ -17,7 +17,8 @@ services:
     expose:
       - '3306'
     environment:
-      - BASE_USER=root
-      - BASE_PASSWORD=
+      - MYSQL_ROOT_USER=root
+      - MYSQL_ROOT_PASSWORD=root
+      - MYSQL_DATABASE=pricelibrary
 
   
