@@ -3,6 +3,7 @@ package com.ggvol.PriceLibrary.controller;
 import com.ggvol.PriceLibrary.Object.Item;
 import com.ggvol.PriceLibrary.Object.ItemDTO;
 import com.ggvol.PriceLibrary.Object.ItemRepository;
+import com.ggvol.PriceLibrary.Object.Responce;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
@@ -34,22 +35,31 @@ public class MainController {
         return jsonData;
     }
     @PostMapping("/api")
-    public Item SetItem(@RequestBody ItemDTO itemDTO) {
-        return  itemRepository.save(Item.builder()
+    public Object SetItem(@RequestBody ItemDTO itemDTO) {
+        itemRepository.save(Item.builder()
                 .description(itemDTO.getDescription())
                 .price(itemDTO.getPrice()).build());
+        return new Responce(true, itemDTO.getDescription() + " added successfully");
     }
 
     @PatchMapping("/api")
-    public Item ChangeItem(@RequestBody Item item) {
+    public Object ChangeItem(@RequestBody Item item) {
         if (itemRepository.existsById(item.getId())) {
-            return itemRepository.save(item);
-        } else return null;
+            itemRepository.save(item);
+            return new Responce(true,
+                    item.getDescription() + " updated successfully");
+        } else return new Responce(false, item.getId() + " doesn't exist");
+
     }
 
     @DeleteMapping("/api")
-    public void DeleteItem(@RequestParam long id) {
-        itemRepository.deleteById(id);
+    public Object DeleteItem(@RequestParam long id) {
+        if (itemRepository.existsById(id)) {
+            itemRepository.deleteById(id);
+            return new Responce(true, "Item was deleted successfully");
+        } else {
+            return new Responce(false, "didn't find the object with id " + id);
+        }
     }
 
     @GetMapping("/api/find")
