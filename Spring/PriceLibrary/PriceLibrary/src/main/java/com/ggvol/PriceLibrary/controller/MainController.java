@@ -1,9 +1,6 @@
 package com.ggvol.PriceLibrary.controller;
 
-import com.ggvol.PriceLibrary.Object.Item;
-import com.ggvol.PriceLibrary.Object.ItemDTO;
-import com.ggvol.PriceLibrary.Object.ItemRepository;
-import com.ggvol.PriceLibrary.Object.Responce;
+import com.ggvol.PriceLibrary.Object.*;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
@@ -53,12 +50,12 @@ public class MainController {
     }
 
     @DeleteMapping("/api")
-    public Object DeleteItem(@RequestParam long id) {
-        if (itemRepository.existsById(id)) {
-            itemRepository.deleteById(id);
+    public Object DeleteItem(@RequestBody DeleteItemDTO dto) {
+        if (itemRepository.existsById(dto.getId())) {
+            itemRepository.deleteById(dto.getId());
             return new Responce(true, "Item was deleted successfully");
         } else {
-            return new Responce(false, "didn't find the object with id " + id);
+            return new Responce(false, "didn't find the object with id " + dto.getId());
         }
     }
 
