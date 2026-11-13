@@ -2,6 +2,7 @@ package com.ggvol.PriceLibrary.controller;
 
 import com.ggvol.PriceLibrary.Object.*;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -20,19 +21,8 @@ public class MainController {
     @Autowired
     private ItemRepository itemRepository;
 
-    @GetMapping("/api/price")
-    public String GetItem() {
-        Item item = new Item("sword", 125);
-        String jsonData = null;
-        try {
-            jsonData = objectMapper.writeValueAsString(item);
-        } catch (JsonNodeException e) {
-            System.out.println("item unserializable");
-        }
-        return jsonData;
-    }
     @PostMapping("/api")
-    public Object SetItem(@RequestBody ItemDTO itemDTO) {
+    public Object SetItem(@Valid @RequestBody ItemDTO itemDTO) {
         itemRepository.save(Item.builder()
                 .description(itemDTO.getDescription())
                 .price(itemDTO.getPrice()).build());
@@ -40,7 +30,7 @@ public class MainController {
     }
 
     @PatchMapping("/api")
-    public Object ChangeItem(@RequestBody Item item) {
+    public Object ChangeItem(@Valid @RequestBody Item item) {
         if (itemRepository.existsById(item.getId())) {
             itemRepository.save(item);
             return new Responce(true,
